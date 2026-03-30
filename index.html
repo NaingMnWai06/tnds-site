@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Love 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: black;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* INTRO */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    animation: fadeOut 4s forwards;
+}
+
+@keyframes fadeOut {
+    100% {opacity:0; visibility:hidden;}
+}
+
+/* LOCK */
+#lock {
+    display: none;
+    margin-top: 100px;
+}
+
+/* MAIN */
+#main {
+    display: none;
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.frame img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 3px solid pink;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    background: pink;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Letter */
+#letter {
+    display: none;
+    margin: 20px;
+    font-size: 20px;
+    color: #ffb6c1;
+    text-shadow: 0 0 10px pink;
+    animation: fadeIn 2s;
+}
+
+/* Popup */
+#popup {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff0f5;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: 0;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    to {transform: translateY(-800px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">Loading your love story... 💖</div>
+
+<!-- LOCK -->
+<div id="lock">
+    <h2>Enter Love Password 💌</h2>
+    <input type="password" id="pass">
+    <button onclick="unlock()">Unlock 💖</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+    <h1>For My Baby 💖</h1>
+
+    <div class="gallery">
+        <div class="frame"><img src="images/img1.JPG"></div>
+        <div class="frame"><img src="images/2.JPG"></div>
+        <div class="frame"><img src="images/3.JPG"></div>
+        <div class="frame"><img src="images/4.JPG"></div>
+    </div>
+
+    <button onclick="showLetter()">Open My Heart 💌</button>
+    <button onclick="showPopup()">Click Me 😏</button>
+
+    <div id="letter">
+        You are my dream, my love, my forever 💖  
+        Every moment with you is magic ✨
+    </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+    I love you more than anything in this world 💕
+    <br><br>
+    <button onclick="closePopup()">Close</button>
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="music/Love Story   Taylor Swift.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// INTRO → LOCK
+setTimeout(()=>{
+    document.getElementById("lock").style.display="block";
+},4000);
+
+// UNLOCK
+function unlock(){
+    if(document.getElementById("pass").value==="forever"){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("main").style.display="block";
+        fireworks();
+    } else alert("Wrong 😢");
+}
+
+// LETTER
+function showLetter(){
+    document.getElementById("letter").style.display="block";
+}
+
+// POPUP
+function showPopup(){
+    document.getElementById("popup").style.display="block";
+}
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+// HEARTS
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},300);
+
+// FIREWORKS
+function fireworks(){
+    for(let i=0;i<40;i++){
+        let f=document.createElement("div");
+        f.innerHTML="✨";
+        f.style.position="fixed";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*100+"vh";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),2000);
+    }
+}
+</script>
+
+</body>
+</html>
